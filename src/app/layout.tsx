@@ -5,7 +5,8 @@ import { Inter } from "next/font/google";
 import { Sidebar } from "@/components/Sidebar";
 import { SessionProvider } from "@/components/SessionProvider";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { Toaster } from "@/components/ui/sonner";
 import { NAV_LINKS } from "@/config/nav-links";
 
@@ -85,6 +86,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <SidebarProvider>
                 <Sidebar />
                 <SidebarInset>
+                  {/* Mobile Header */}
+                  <header className="flex h-12 items-center justify-between border-b px-4 md:hidden">
+                    <div className="flex items-center gap-2">
+                      <SidebarTrigger />
+                      <span className="font-semibold">Tax Free Shopping</span>
+                    </div>
+                    <ThemeToggle />
+                  </header>
                   <main className="flex-1 p-4">{children}</main>
                 </SidebarInset>
               </SidebarProvider>
