@@ -16,8 +16,16 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Tax Free Shopping",
-  description: "Discover tax-free stores worldwide",
+  title: {
+    default: "Tax Free Shopping",
+    template: "%s | Tax Free Shopping",
+  },
+  description: "Discover tax-free stores worldwide. Find VAT refund information, luxury shopping destinations, and duty-free shops across Europe and beyond.",
+  keywords: ["tax-free shopping", "VAT refund", "duty-free", "luxury shopping", "travel shopping", "Europe shopping"],
+  authors: [{ name: "Tax Free Shopping" }],
+  creator: "Tax Free Shopping",
+  publisher: "Tax Free Shopping",
+  metadataBase: new URL("https://tax-free-shopping.vercel.app"),
   manifest: "/manifest.json",
   icons: [
     { rel: "icon", url: "/icon-192x192.png" },
@@ -27,6 +35,39 @@ export const metadata: Metadata = {
     capable: true,
     statusBarStyle: "black-translucent",
     title: "Tax Free Shopping",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://tax-free-shopping.vercel.app",
+    siteName: "Tax Free Shopping",
+    title: "Tax Free Shopping - Discover Tax-Free Stores Worldwide",
+    description: "Find VAT refund information, luxury shopping destinations, and duty-free shops across Europe and beyond.",
+    images: [
+      {
+        url: "/icon-512x512.png",
+        width: 512,
+        height: 512,
+        alt: "Tax Free Shopping",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tax Free Shopping",
+    description: "Discover tax-free stores worldwide",
+    images: ["/icon-512x512.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
