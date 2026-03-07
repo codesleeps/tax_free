@@ -32,14 +32,25 @@ A luxury-themed Progressive Web App that helps international travelers discover 
 - ❤️ **Favorites** — Saved stores grouped by country
 - 👤 **Profile** — Editable user info, avatar, stats
 
-**API Routes (7 endpoints):**
+**API Routes (10 endpoints):**
 - Countries, Stores (with filtering), Store detail, Profile (CRUD), Favorites (CRUD), Visited, Stats
+- **AI Agent APIs:** `/api/shops`, `/api/shops/search?q=query`, `/api/agent/shops` — structured endpoints for AI agents to query available shops with filters, search, and metadata
 
 **Navigation:**
 - 4-tab sidebar: Home, Explore, Favorites, Profile
 
 **Tests:**
 - 40 unit tests across 6 test suites, all passing
+
+## Upcoming Features
+
+- **Store Image Uploads** — Cloudinary integration for store photos via upload widget
+- **Google OAuth** — NextAuth integration for user authentication
+- **Store Reviews** — User ratings and reviews for stores
+- **Offline Support** — PWA service worker for offline browsing
+- **Push Notifications** — Inngest integration for travel reminders
+- **Multi-language Support** — i18n for Japanese, Chinese, and European languages
+- **Currency Converter** — Real-time exchange rates for price comparisons
 
 ## Architecture and Technical Decisions
 
