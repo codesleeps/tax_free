@@ -1,6 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { sql } from '@/server-lib/neon';
 
+/**
+ * Escape SQL LIKE wildcards to prevent unintended pattern matching
+ */
+function escapeLikePattern(str: string): string {
+  return str.replace(/[%_]/g, '\\$&');
+}
+
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
@@ -34,7 +41,7 @@ export async function GET(request: NextRequest) {
 
     if (search) {
       conditions.push(`(s.name ILIKE $${paramIndex} OR s.description ILIKE $${paramIndex} OR s.city ILIKE $${paramIndex})`);
-      params.push(`%${search}%`);
+      params.push(`%${escapeLikePattern(search)}%`);
       paramIndex++;
     }
 

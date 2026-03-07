@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { sql } from '@/server-lib/neon';
 import { auth } from '@/lib/auth';
+import { z } from 'zod';
+
+const favoriteSchema = z.object({
+  store_id: z.string().uuid('Invalid store ID format'),
+});
 
 export async function GET(request: NextRequest) {
   try {
@@ -34,12 +39,17 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
     const email = session.user.email;
+    
     const body = await request.json();
-    const { store_id } = body;
-
-    if (!store_id) {
-      return NextResponse.json({ error: 'store_id is required' }, { status: 400 });
+    const parseResult = favoriteSchema.safeParse(body);
+    
+    if (!parseResult.success) {
+      return NextResponse.json(
+        { error: parseResult.error.errors[0]?.message || 'Invalid input' },
+        { status: 400 }
+      );
     }
+    const { store_id } = parseResult.data;
 
     // Check if already favorited
     const existing = await sql(

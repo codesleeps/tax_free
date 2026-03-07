@@ -2,7 +2,7 @@
 
 import { Heart, MapPin, ExternalLink } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { toggleFavorite } from "@/client-lib/api-client";
 import { Badge } from "@/components/ui/badge";
@@ -19,6 +19,11 @@ interface StoreCardProps {
 export function StoreCard({ store, isFavorite = false, onFavoriteChange }: StoreCardProps) {
   const [favoriting, setFavoriting] = useState(false);
   const [localFavorite, setLocalFavorite] = useState(isFavorite);
+
+  // Sync with prop changes
+  useEffect(() => {
+    setLocalFavorite(isFavorite);
+  }, [isFavorite]);
 
   const handleFavorite = async (e: React.MouseEvent) => {
     e.preventDefault();

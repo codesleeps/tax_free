@@ -60,26 +60,28 @@ describe('POST /api/favorites', () => {
   });
 
   it('should add a favorite', async () => {
+    const storeId = 'a1b2c3d4-e5f6-7890-abcd-ef1234567890';
     mockQuery.mockResolvedValueOnce([]); // no existing
-    mockQuery.mockResolvedValueOnce([{ id: 'f1', user_email: 'john.doe@example.com', store_id: 's1' }]);
+    mockQuery.mockResolvedValueOnce([{ id: 'f1', user_email: 'john.doe@example.com', store_id: storeId }]);
 
     const response = await POST(createRequest('/api/favorites', {
       method: 'POST',
-      body: { store_id: 's1' },
+      body: { store_id: storeId },
     }));
     const data = await response.json();
 
     expect(response.status).toBe(200);
-    expect(data.store_id).toBe('s1');
+    expect(data.store_id).toBe(storeId);
     expect(mockQuery).toHaveBeenCalledTimes(2);
   });
 
   it('should return message if already favorited', async () => {
+    const storeId = 'a1b2c3d4-e5f6-7890-abcd-ef1234567890';
     mockQuery.mockResolvedValueOnce([{ id: 'existing' }]);
 
     const response = await POST(createRequest('/api/favorites', {
       method: 'POST',
-      body: { store_id: 's1' },
+      body: { store_id: storeId },
     }));
     const data = await response.json();
 
@@ -94,6 +96,17 @@ describe('POST /api/favorites', () => {
     }));
 
     expect(response.status).toBe(400);
+  });
+
+  it('should return 400 if store_id is not a valid UUID', async () => {
+    const response = await POST(createRequest('/api/favorites', {
+      method: 'POST',
+      body: { store_id: 'invalid-id' },
+    }));
+
+    expect(response.status).toBe(400);
+    const data = await response.json();
+    expect(data.error).toContain('Invalid store ID format');
   });
 });
 

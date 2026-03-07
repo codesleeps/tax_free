@@ -1,6 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { sql } from '@/server-lib/neon';
 import { auth } from '@/lib/auth';
+import { z } from 'zod';
+
+const profileSchema = z.object({
+  display_name: z.string().max(100, 'Display name too long').optional(),
+  profile_image_url: z.string().url('Invalid image URL').optional().or(z.literal('')),
+  home_country: z.string().max(2, 'Invalid country code').optional(),
+  preferred_currency: z.string().length(3, 'Currency must be 3 letters').optional(),
+});
 
 export async function GET(request: NextRequest) {
   try {
@@ -40,8 +48,17 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
     const email = session.user.email;
+    
     const body = await request.json();
-    const { display_name, profile_image_url, home_country, preferred_currency } = body;
+    const parseResult = profileSchema.safeParse(body);
+    
+    if (!parseResult.success) {
+      return NextResponse.json(
+        { error: parseResult.error.errors[0]?.message || 'Invalid input' },
+        { status: 400 }
+      );
+    }
+    const { display_name, profile_image_url, home_country, preferred_currency } = parseResult.data;
 
     const rows = await sql(
       `INSERT INTO user_profiles (id, email, display_name, profile_image_url, home_country, preferred_currency, created_at, updated_at)

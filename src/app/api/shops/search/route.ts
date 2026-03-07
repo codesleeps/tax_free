@@ -6,6 +6,13 @@ import { sql } from '@/server-lib/neon';
  * Semantic search for AI agents to find shops by query
  */
 
+/**
+ * Escape SQL LIKE wildcards to prevent unintended pattern matching
+ */
+function escapeLikePattern(str: string): string {
+  return str.replace(/[%_]/g, '\\$&');
+}
+
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
@@ -19,7 +26,8 @@ export async function GET(request: NextRequest) {
       }, { status: 400 });
     }
 
-    const query = `%${q.toLowerCase()}%`;
+    const escapedQ = escapeLikePattern(q.toLowerCase());
+    const query = `%${escapedQ}%`;
     const limit = Math.min(parseInt(searchParams.get('limit') || '20'), 100);
 
     // Search across multiple fields with relevance scoring
@@ -58,7 +66,7 @@ export async function GET(request: NextRequest) {
         OR LOWER(s.country_code) = LOWER($1)
       ORDER BY relevance_score DESC, s.featured DESC, s.name ASC
       LIMIT $4
-    `, [q.trim(), `${q.toLowerCase()}%`, query, limit]);
+    `, [q.trim(), `${escapedQ}%`, query, limit]);
 
     // Group results by type for AI context
     const grouped = {
