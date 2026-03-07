@@ -29,7 +29,13 @@ import { NAV_LINKS } from "@/config/nav-links";
 
 export function Sidebar() {
   const { data: session } = useSession();
-  const { state } = useSidebar();
+  const { state, setOpenMobile, isMobile } = useSidebar();
+
+  const handleLinkClick = () => {
+    if (isMobile) {
+      setOpenMobile(false);
+    }
+  };
 
   return (
     <SidebarPrimitive collapsible="icon">
@@ -53,7 +59,7 @@ export function Sidebar() {
               {NAV_LINKS.map((link) => (
                 <SidebarMenuItem key={link.href}>
                   <SidebarMenuButton asChild>
-                    <Link href={link.href}>
+                    <Link href={link.href} onClick={handleLinkClick}>
                       <link.icon />
                       <span>{link.label}</span>
                     </Link>
@@ -100,7 +106,7 @@ export function Sidebar() {
               </DropdownMenu>
             ) : (
               <SidebarMenuButton asChild size="lg">
-                <Link href="/login">
+                <Link href="/login" onClick={handleLinkClick}>
                   <LogIn className="h-5 w-5" />
                   <span>Sign in</span>
                 </Link>
