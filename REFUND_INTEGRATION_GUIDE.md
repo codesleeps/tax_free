@@ -21,32 +21,53 @@ Table `refund_requests` with fields for:
 - `/refunds` page with form and history
 - Sidebar nav link added
 
-## Integration with Global Blue
+## Integration with Planet Payment (Recommended)
 
-### Option A: Global Blue API (Recommended)
-1. **Apply for partnership**: https://www.globalblue.com/business/partners
-2. Get API credentials (API key, merchant ID, store tokens)
-3. When a user submits a refund request in the app:
-   - Call Global Blue's `POST /transactions` to create a digital refund
-   - Pass: purchase_amount, currency, store_id, passport_number, full_name, bank_iban
-   - Global Blue returns a transaction_id
-   - Store the transaction_id in `partner_refund_id`
-4. Webhook callback: Global Blue sends status updates to a webhook endpoint
-   - Create `POST /api/webhooks/global-blue` in the app
-   - Update refund_requests.status based on webhook payload
+Planet (https://www.weareplanet.com/vat-refund) is one of the world's leading tax refund providers, with:
 
-### Option B: Planet Payment API
-1. **Apply for partnership**: https://www.planetpayment.com/business
-2. Similar flow to Global Blue
+- **Automated refunds** via digital kiosks at airports and departure points
+- **Integrated backend** connected to all customs authorities worldwide
+- **Self-service kiosks** reducing queue times (multilingual)
+- **API/till integration** — auto-detects shopper eligibility from credit card
+- **Shopper portal** — "Track my refund" for customers
+- **PCI compliant** payment processing
+- **All payment options** — Tax Free, DCC, currency conversion
 
-### Option C: Country-Specific Digital Tax Refund Systems
-| Country | System | Notes |
-|---------|--------|-------|
-| France | PABLO (Paiement Anti-crédit) | Digital customs stamp, no paper needed |
-| Spain | DIVA (Documento de Ingreso de Venta) | Digital tax refund kiosks |
-| Korea | KIOSK Instant Refund | Instant refund at in-store kiosks |
-| Japan | Japan Tax-Free System | QR-based, passport scan |
-| Germany | Digital Tax Free at Customs | Mobile app with e-signature |
+### Integration Flow with Planet
+
+1. **Apply for partnership**: https://www.weareplanet.com/contact-us
+2. Get API credentials (API key, merchant ID per store, webhook secret)
+3. Each registered store gets a `merchant_id` and `refund_partner = 'planet'`
+4. When a user submits a refund request in the app:
+   - Call Planet's API to create a digital refund transaction
+   - Pass: `merchant_id`, `purchase_amount`, `currency`, `passport_number`, `full_name`, `bank_iban`
+   - Planet returns a `transaction_id` → store in `partner_refund_id`
+5. **Kiosk flow**: User gets a QR code in the app → scans at Planet airport kiosk → customs validated → refund sent to bank
+6. **Fully digital flow** (France, Spain, Korea, etc.): No airport visit needed — customs validation happens digitally
+7. **Webhook**: Planet sends status updates to `POST /api/webhooks/planet`
+   - Statuses: `submitted` → `processing` → `approved` → `paid` → `rejected`
+   - Update `refund_requests.status` accordingly
+
+### Required Planet API Endpoints (to be implemented)
+
+| Endpoint | Purpose |
+|----------|---------|
+| `POST /transactions` | Create refund transaction |
+| `GET /transactions/{id}` | Check refund status |
+| `POST /webhook` | Receive status updates |
+
+### Countries Where Planet Operates Digital Tax Refund
+
+- France (PABLO digital customs)
+- Spain (DIVA kiosk)
+- Italy (digital customs)
+- Germany (digital customs app)
+- South Korea (instant refund)
+- Singapore (eTRS)
+- Japan (in-store tax-free)
+- UAE (Planet kiosks at airports)
+- Thailand (VIP refund service)
+- UK (digital at airports)
 
 ## Implementation Steps (Once Partner Onboarded)
 
