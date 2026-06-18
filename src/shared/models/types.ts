@@ -23,6 +23,8 @@ export interface Store {
   longitude: number | null;
   image_url: string | null;
   featured: boolean;
+  merchant_id: string | null;
+  refund_partner: string | null;
   country_name?: string;
   country_flag?: string;
   is_favorite?: boolean;

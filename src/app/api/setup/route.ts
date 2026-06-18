@@ -35,6 +35,8 @@ export async function GET() {
         longitude NUMERIC,
         image_url VARCHAR(500),
         featured BOOLEAN DEFAULT false,
+        merchant_id VARCHAR(100),
+        refund_partner VARCHAR(50),
         created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
       )
     `;
