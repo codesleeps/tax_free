@@ -97,7 +97,6 @@ export async function GET() {
     // South Korea Stores
     await sql`
       INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
-        ('3c9703a9-0b79-4286-aaf5-28d3f80d2fbb', 'Lotte Duty Free Myeongdong', 'KR', 'Seoul', '30 Eulji-ro, Jung-gu, Seoul', 'https://www.lottedfs.com', 'Duty Free', 'Koreas largest duty-free shop with luxury brands, K-beauty, and Korean designer labels.', 'Duty-free prices. Additional tax refund on street-level stores.', 37.5651, 126.9827, true),
         ('ec3e782a-614c-48d9-b11c-ee7fb8a2566a', 'Shinsegae Gangnam', 'KR', 'Seoul', '176 Sinbanpo-ro, Seocho-gu, Seoul', 'https://www.shinsegae.com', 'Department Store', 'Ultra-premium department store with worlds largest department store floor space.', 'Tax refund kiosks in store. Instant refund for purchases ₩30,000-₩500,000.', 37.5049, 126.9808, true),
         ('eb799d44-3b38-4792-863b-e42582c97a75', 'Myeongdong Cosmetics Street', 'KR', 'Seoul', 'Myeongdong-gil, Jung-gu, Seoul', 'https://english.visitkorea.or.kr', 'Beauty & Cosmetics', 'Famous street lined with K-beauty brands: Innisfree, Etude House, Sulwhasoo, and more.', 'Most stores offer instant tax refund with passport.', 37.5636, 126.986, false),
         ('5239ed86-1f8c-4e8e-867f-bb78cccbe478', 'Starfield COEX Mall', 'KR', 'Seoul', '513 Yeongdong-daero, Gangnam-gu, Seoul', 'https://www.starfield.co.kr', 'Electronics & More', 'Massive underground mall with electronics, fashion, and the famous Starfield Library.', 'Tax refund available at information desk.', 37.5116, 127.0592, false),
@@ -108,7 +107,6 @@ export async function GET() {
     // Thailand Stores
     await sql`
       INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
-        ('4c79f488-24fb-4d16-81aa-332a948352d9', 'King Power Rangnam', 'TH', 'Bangkok', '8 Rangnam Rd, Thanon Phaya Thai, Ratchathewi', 'https://www.kingpower.com', 'Duty Free', 'Thailands premier duty-free shopping complex with luxury brands and Thai specialties.', 'Duty-free prices for tourists. Pick up at airport departure.', 13.758, 100.538, true),
         ('0cc78ae0-665e-4346-ba7e-47c9d1f86522', 'Siam Paragon', 'TH', 'Bangkok', '991 Rama I Rd, Pathum Wan, Bangkok', 'https://www.siamparagon.co.th', 'Department Store', 'Bangkoks most prestigious shopping mall with luxury brands, SEA LIFE aquarium, and gourmet dining.', 'VAT refund desk on ground floor. Minimum ฿2,000 per store per day.', 13.7466, 100.5347, true),
         ('73875cd4-aa90-4813-9dba-a9af5aa2e82b', 'CentralWorld', 'TH', 'Bangkok', '999/9 Rama I Rd, Pathum Wan, Bangkok', 'https://www.centralworld.co.th', 'Department Store', 'One of the largest shopping malls in Southeast Asia with diverse retail and dining.', 'VAT refund available. Tourist discount cards at information desk.', 13.7466, 100.5392, false),
         ('07fb50a4-1612-44e8-ae53-9d96f98fcb2b', 'ICONSIAM', 'TH', 'Bangkok', '299 Charoen Nakhon Rd, Khlong Ton Sai, Khlong San', 'https://www.iconsiam.com', 'Department Store', 'Ultra-luxury riverside mall with the largest indoor floating market and global luxury brands.', 'VAT refund desk on G floor. Min ฿2,000 per store.', 13.7263, 100.5101, true)
@@ -128,15 +126,13 @@ export async function GET() {
       INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
         ('788369e5-9f4d-4e4a-84f5-5c40eff03672', 'ION Orchard', 'SG', 'Singapore', '2 Orchard Turn, Singapore 238801', 'https://www.ionorchard.com', 'Luxury Fashion', 'Singapores most prestigious mall on Orchard Road with 300+ stores across 8 levels.', 'GST refund via eTRS. Min SGD 100. Self-service kiosks at Changi.', 1.304, 103.8318, true),
         ('19ab5e6c-0cea-4766-a773-153e45e2f423', 'The Shoppes at Marina Bay Sands', 'SG', 'Singapore', '2 Bayfront Ave, Singapore 018972', 'https://www.marinabaysands.com/shopping', 'Luxury Fashion', 'Ultra-luxury shopping at the iconic Marina Bay Sands. Canal runs through the mall.', 'GST refund available. eTRS system. Min SGD 100.', 1.2838, 103.8591, true),
-        ('153cb56c-8182-4c67-907c-28d6eb5c03ce', 'Mustafa Centre', 'SG', 'Singapore', '145 Syed Alwi Rd, Singapore 207704', 'https://www.mustafa.com.sg', 'Electronics & More', '24-hour department store in Little India. Electronics, jewelry, fashion at competitive prices.', 'GST refund available for tourists.', 1.3109, 103.8554, false),
-        ('9b858ce6-5ce0-4ce7-9b49-2dea215ac45c', 'DFS T Galleria Scotts Road', 'SG', 'Singapore', '25 Scotts Rd, Singapore 228220', 'https://www.dfs.com', 'Duty Free', 'Premium duty-free shopping on Orchard Road with luxury beauty, fashion, and spirits.', 'GST refund via eTRS. Already duty-free pricing.', 1.3073, 103.833, false)
+        ('153cb56c-8182-4c67-907c-28d6eb5c03ce', 'Mustafa Centre', 'SG', 'Singapore', '145 Syed Alwi Rd, Singapore 207704', 'https://www.mustafa.com.sg', 'Electronics & More', '24-hour department store in Little India. Electronics, jewelry, fashion at competitive prices.', 'GST refund available for tourists.', 1.3109, 103.8554, false)
     `;
 
     // Australia Stores
     await sql`
       INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
         ('598ae8b3-6604-4051-a591-d4e3fe6ea81b', 'Queen Victoria Building', 'AU', 'Sydney', '455 George St, Sydney NSW 2000', 'https://www.qvb.com.au', 'Department Store', 'Heritage-listed Romanesque building housing premium boutiques and Australian designers.', 'TRS refund for purchases over AUD 300. Claim at airport.', -33.8716, 151.2066, true),
-        ('34ab5acc-8ca5-4439-93eb-426b6dbd5736', 'DFS Galleria Sydney', 'AU', 'Sydney', '155 George St, The Rocks NSW 2000', 'https://www.dfs.com', 'Duty Free', 'Duty-free shopping in The Rocks precinct with luxury brands and Australian goods.', 'Duty-free prices. Additional TRS refund available.', -33.8594, 151.209, false),
         ('bf6f00ad-b797-44a0-9011-6881bfbe3a99', 'Chadstone Shopping Centre', 'AU', 'Melbourne', '1341 Dandenong Rd, Chadstone VIC 3148', 'https://www.chadstone.com.au', 'Department Store', 'Southern Hemispheres largest shopping centre with 550+ stores and luxury precinct.', 'TRS refund at airport for purchases over AUD 300.', -37.8857, 145.0831, false)
     `;
 
@@ -170,7 +166,6 @@ export async function GET() {
         ('cad97a18-7fe0-4eb8-a1ca-f1531e8d1a70', 'USPA Polo Beyazit', 'TR', 'Istanbul', 'Beyazit Square, Çarşıkapı, Fatih/İstanbul', 'https://www.uspa.com.tr', 'Luxury Fashion', 'Popular Turkish sportswear and casual clothing store near Grand Bazaar. Known tax-free shopping location.', 'Tax-free via Global Blue. Min ₺100. Show passport, get form, stamp at airport customs.', 41.0105, 28.9675, true),
         ('1c0f6ee0-b23d-4e11-8ac5-1aa3530c9b57', 'İstinye Park Istanbul', 'TR', 'Istanbul', 'İstinye Bayırı Cd., Sarıyer/İstanbul', 'https://www.istinyepark.com', 'Luxury Fashion', 'Premium shopping mall featuring Turkish and international luxury brands. Louis Vuitton, Prada, Gucci, and more.', 'Tax refund desk available. Min ₺100. Global Blue partner.', 41.1112, 29.0573, true),
         ('4d5abbab-dfe8-4447-8950-f2c78f306239', 'Zorlu Center Istanbul', 'TR', 'Istanbul', 'Levazım, 34340 Beşiktaş/İstanbul', 'https://www.zorlucenter.com', 'Luxury Fashion', 'Ultra-modern luxury mall with Apple Store, Harvey Nichols, and premium Turkish brands.', 'Tax refund desk. Min ₺100. i-Tax Free partner.', 41.0743, 29.0166, true),
-        ('a1000035-0000-4000-8000-000000000036', 'Istanbul Airport Duty Free (UNIFREE)', 'TR', 'Istanbul', 'İstanbul Havalimanı, Tayakadın, Arnavutköy/İstanbul', 'https://www.unifree.com', 'Duty Free', 'Large duty-free zone at Istanbul Airport. Cosmetics, luxury goods, Turkish delight, textiles, and electronics.', 'Duty-free at airport. No VAT. Pick up on departures.', 41.261, 28.742, true),
         ('a1000035-0000-4000-8000-000000000037', 'İstiklal Caddesi Shopping', 'TR', 'Istanbul', 'İstiklal Caddesi, Beyoğlu/İstanbul', 'https://www.istiklal.com', 'Luxury Fashion', 'Famous pedestrian shopping street from Taksim to Tünel. Zara, Mango, H&M, and local brands offer tax-free.', 'Tax-free at participating stores. Min ₺100 per store.', 41.034, 28.977, false),
         ('a1000035-0000-4000-8000-000000000038', 'Nişantaşı Luxury District', 'TR', 'Istanbul', 'Abdi İpekçi Caddesi, Nişantaşı, Şişli/İstanbul', 'https://www.nisantasi.org', 'Luxury Fashion', 'Istanbuls luxury shopping district. Louis Vuitton, Chanel, Dior, Beymen, Vakko boutiques.', 'Tax-free forms at participating luxury boutiques. Min ₺100.', 41.052, 28.992, false),
         ('a1000035-0000-4000-8000-000000000039', 'Beymen Nişantaşı', 'TR', 'Istanbul', 'Abdi İpekçi Cd. No:27, Nişantaşı, Şişli/İstanbul', 'https://www.beymen.com', 'Luxury Fashion', 'Turkeys premier luxury department store. High-end fashion, accessories, and home collection.', 'Tax-free forms always issued. Min ₺100.', 41.052, 28.993, false)
@@ -188,8 +183,7 @@ export async function GET() {
     await sql`
       INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
         ('06092451-4874-4e9a-826f-11e4260fe654', 'Harbour City', 'HK', 'Hong Kong', 'Canton Rd, Tsim Sha Tsui, Hong Kong', 'https://www.harbourcity.com.hk', 'Department Store', 'Hong Kongs largest shopping mall with 450+ stores and stunning harbour views. No tax ever!', 'No tax in Hong Kong! All prices are final.', 22.295, 114.1689, true),
-        ('a621fa87-c6ed-4db2-afe2-b4c9b9af8bd2', 'Lane Crawford IFC', 'HK', 'Hong Kong', '8 Finance St, Central, Hong Kong', 'https://www.lanecrawford.com', 'Luxury Fashion', 'Hong Kongs most prestigious luxury department store with curated international designer collections.', 'No tax! Hong Kong is a free port.', 22.2855, 114.1577, true),
-        ('b2da9156-5395-44d7-819f-69f2a30c16c9', 'DFS T Galleria Canton Road', 'HK', 'Hong Kong', 'Canton Rd, Tsim Sha Tsui, Hong Kong', 'https://www.dfs.com', 'Duty Free', 'Worlds leading luxury travel retailer in prime Tsim Sha Tsui location.', 'No tax! Already duty-free in Hong Kong.', 22.2975, 114.1695, false)
+        ('a621fa87-c6ed-4db2-afe2-b4c9b9af8bd2', 'Lane Crawford IFC', 'HK', 'Hong Kong', '8 Finance St, Central, Hong Kong', 'https://www.lanecrawford.com', 'Luxury Fashion', 'Hong Kongs most prestigious luxury department store with curated international designer collections.', 'No tax! Hong Kong is a free port.', 22.2855, 114.1577, true)
     `;
 
     // Portugal Stores
@@ -241,7 +235,6 @@ export async function GET() {
     // Qatar Stores
     await sql`
       INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
-        ('a1000001-0000-4000-8000-000000000001', 'Hamad International Airport Duty Free', 'QA', 'Doha', 'Hamad International Airport, Doha', 'https://www.qatarairways.com/dutyfree', 'Duty Free', 'Award-winning duty-free shopping at Hamad International. Luxury fashion, gold, perfumes, and electronics.', 'No VAT in Qatar. Duty-free pricing at airport.', 25.273, 51.608, true),
         ('a1000001-0000-4000-8000-000000000002', 'Souq Waqif', 'QA', 'Doha', 'Souq Waqif, Al Souq St, Doha', 'https://www.visitqatar.com', 'Home & Lifestyle', 'Traditional Qatari market with spices, textiles, perfumes, gold, and handicrafts.', 'No VAT. Bargaining expected at market stalls.', 25.286, 51.531, true)
     `;
 
@@ -256,12 +249,6 @@ export async function GET() {
     await sql`
       INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
         ('a1000001-0000-4000-8000-000000000005', 'NK Stockholm', 'SE', 'Stockholm', 'Hamngatan 18-22, 111 47 Stockholm, Sweden', 'https://www.nk.se', 'Department Store', 'Stockholms premier department store since 1902. Scandinavian design, luxury fashion, and Swedish craftsmanship.', 'Tax refund for non-EU residents. Min SEK 200. Global Blue desk in store.', 59.333, 18.067, true)
-    `;
-
-    // Norway Stores
-    await sql`
-      INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
-        ('a1000001-0000-4000-8000-000000000006', 'Oslo Airport Duty Free', 'NO', 'Oslo', 'Oslo Lufthavn, 2060 Gardermoen, Norway', 'https://www.osl.no', 'Duty Free', 'Large duty-free zone at Oslo Airport. Cosmetics, spirits, Norwegian souvenirs, and electronics.', 'Duty-free pricing at airport. Tax refund also available on mainland purchases.', 60.193, 11.1, true)
     `;
 
     // Finland Stores
@@ -300,9 +287,7 @@ export async function GET() {
     // India Stores
     await sql`
       INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
-        ('a1000001-0000-4000-8000-000000000015', 'Delhi Duty Free IGI Airport', 'IN', 'Delhi', 'IGI Airport Terminal 3, New Delhi, India', 'https://www.delhidutyfree.co.in', 'Duty Free', 'Large duty-free shopping at Delhi Airport. Indian handicrafts, spices, luxury goods, and electronics.', 'Duty-free pricing. GST refund for purchases over INR 5,000 at airport customs.', 28.556, 77.1, true),
-        ('a1000001-0000-4000-8000-000000000016', 'Chandni Chowk', 'IN', 'Delhi', 'Chandni Chowk, Old Delhi', 'https://www.delhitourism.gov.in', 'Home & Lifestyle', 'One of Indias oldest and busiest markets. Jewellery, textiles, spices, electronics. Bargaining essential.', 'GST refund via TMES scheme for tourists at select stores.', 28.656, 77.23, false),
-        ('a1000001-0000-4000-8000-000000000017', 'Mumbai Duty Free CSIA', 'IN', 'Mumbai', 'Chhatrapati Shivaji Maharaj International Airport, Mumbai', 'https://www.csmiairport.com', 'Duty Free', 'Duty-free shopping at Mumbais international airport. Indian teas, pashminas, luxury brands.', 'Duty-free prices. GST refund eligible on select store purchases.', 19.089, 72.868, false)
+        ('a1000001-0000-4000-8000-000000000016', 'Chandni Chowk', 'IN', 'Delhi', 'Chandni Chowk, Old Delhi', 'https://www.delhitourism.gov.in', 'Home & Lifestyle', 'One of Indias oldest and busiest markets. Jewellery, textiles, spices, electronics. Bargaining essential.', 'GST refund via TMES scheme for tourists at select stores.', 28.656, 77.23, false)
     `;
 
     // Vietnam Stores
@@ -363,8 +348,7 @@ export async function GET() {
     // UAE — more stores
     await sql`
       INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
-        ('a1000001-0000-4000-8000-000000000033', 'Yas Mall Abu Dhabi', 'AE', 'Abu Dhabi', 'Yas Island, Abu Dhabi, UAE', 'https://www.yasmall.ae', 'Department Store', 'Abu Dhabis largest lifestyle mall. Ferrari World, luxury brands, and entertainment destination.', 'VAT refund via Planet Tax Free. Min AED 250.', 24.493, 54.607, false),
-        ('a1000001-0000-4000-8000-000000000034', 'Dubai Duty Free', 'AE', 'Dubai', 'Dubai International Airport, Dubai', 'https://www.dubaidutyfree.com', 'Duty Free', 'Worlds largest airport duty-free retailer. Luxury goods, gold, electronics, and famous raffles.', 'Duty-free at airport. No VAT. Pick up on departures or arrivals.', 25.252, 55.364, true)
+        ('a1000001-0000-4000-8000-000000000033', 'Yas Mall Abu Dhabi', 'AE', 'Abu Dhabi', 'Yas Island, Abu Dhabi, UAE', 'https://www.yasmall.ae', 'Department Store', 'Abu Dhabis largest lifestyle mall. Ferrari World, luxury brands, and entertainment destination.', 'VAT refund via Planet Tax Free. Min AED 250.', 24.493, 54.607, false)
     `;
 
     // Turkey — more stores
