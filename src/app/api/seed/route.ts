@@ -10,7 +10,7 @@ export async function GET() {
       INSERT INTO countries (code, name, region, vat_rate, flag_emoji, tax_refund_info) VALUES
         ('JP', 'Japan', 'Asia', 10.0, '🇯🇵', 'Tax-free shopping for tourists. Min ¥5,000 purchase. Present passport at checkout. Refund given immediately at tax-free counter.'),
         ('KR', 'South Korea', 'Asia', 10.0, '🇰🇷', 'VAT refund for tourists. Min ₩30,000 purchase. Get refund at airport or downtown refund centers.'),
-        ('SG', 'Singapore', 'Asia', 8.0, '🇸🇬', 'GST refund for tourists. Min SGD 100. Process refund at airport eTRS kiosks before check-in.'),
+        ('SG', 'Singapore', 'Asia', 9.0, '🇸🇬', 'GST refund for tourists. Min SGD 100. Process refund at airport eTRS kiosks before check-in. GST increased from 8% to 9% in Jan 2024.'),
         ('TH', 'Thailand', 'Asia', 7.0, '🇹🇭', 'VAT refund for tourists. Min ฿2,000 per store. Get VAT refund form and process at airport.'),
         ('AE', 'UAE', 'Middle East', 5.0, '🇦🇪', 'VAT refund for tourists. Min AED 250. Process refund at airport via Planet payment points.'),
         ('FR', 'France', 'Europe', 20.0, '🇫🇷', 'VAT refund for non-EU residents. Min €100.01. Get tax refund form (PABLO) at airport or in-store.'),
@@ -30,7 +30,26 @@ export async function GET() {
         ('TR', 'Turkey', 'Europe', 18.0, '🇹🇷', 'VAT refund for tourists. Min ₺100. Get tax-free invoice and process at airport.'),
         ('MY', 'Malaysia', 'Asia', 6.0, '🇲🇾', 'GST tourist refund. Min MYR 300. Claim at KLIA airport.'),
         ('HK', 'Hong Kong', 'Asia', 0.0, '🇭🇰', 'No sales tax or VAT! Hong Kong is a free port with tax-free shopping.'),
-        ('CZ', 'Czech Republic', 'Europe', 21.0, '🇨🇿', 'VAT refund for non-EU residents. Min CZK 2,001. Get tax-free form at store.')
+        ('CZ', 'Czech Republic', 'Europe', 21.0, '🇨🇿', 'VAT refund for non-EU residents. Min CZK 2,001. Get tax-free form at store.'),
+        ('QA', 'Qatar', 'Middle East', 0.0, '🇶🇦', 'No VAT in Qatar. Duty-free shopping available at Hamad International Airport. Popular for gold and electronics.'),
+        ('IL', 'Israel', 'Middle East', 17.0, '🇮🇱', 'VAT refund for tourists. Min ILS 400. Get refund at Ben Gurion Airport departure hall.'),
+        ('DK', 'Denmark', 'Europe', 25.0, '🇩🇰', 'VAT refund for non-EU residents. Min DKK 300. Get tax-free form at store. Highest VAT in Europe.'),
+        ('SE', 'Sweden', 'Europe', 25.0, '🇸🇪', 'VAT refund for non-EU residents. Min SEK 200. Process via Global Blue at airport.'),
+        ('NO', 'Norway', 'Europe', 25.0, '🇳🇴', 'VAT refund for non-EU/non-Nordic residents. Min NOK 315. Get refund at airport or border.'),
+        ('FI', 'Finland', 'Europe', 25.5, '🇫🇮', 'VAT refund for non-EU residents. Min €40. Process at Helsinki Airport Tax Free kiosks.'),
+        ('IE', 'Ireland', 'Europe', 23.0, '🇮🇪', 'VAT refund for non-EU residents. Min €30 per receipt. Get refund at Dublin Airport.'),
+        ('BE', 'Belgium', 'Europe', 21.0, '🇧🇪', 'VAT refund for non-EU residents. Min €50.01 per store. Process via Global Blue at airport.'),
+        ('PL', 'Poland', 'Europe', 23.0, '🇵🇱', 'VAT refund for non-EU residents. Min PLN 200. Get Tax Free form at store, refund at airport.'),
+        ('HU', 'Hungary', 'Europe', 27.0, '🇭🇺', 'VAT refund for non-EU residents. Min HUF 50,000. Highest VAT rate in Europe at 27%.'),
+        ('RO', 'Romania', 'Europe', 19.0, '🇷🇴', 'VAT refund for non-EU residents. Min RON 500. Get refund at departure airport.'),
+        ('IN', 'India', 'Asia', 18.0, '🇮🇳', 'GST refund for tourists via TMES scheme. Min INR 5,000. Process at airport customs before departure.'),
+        ('VN', 'Vietnam', 'Asia', 10.0, '🇻🇳', 'VAT refund for tourists. Min VND 2,000,000. Get refund at airport departure terminals.'),
+        ('PH', 'Philippines', 'Asia', 12.0, '🇵🇭', 'VAT refund for tourists. Min PHP 3,000 per store. Claim at NAIA airport departure halls.'),
+        ('ID', 'Indonesia', 'Asia', 11.0, '🇮🇩', 'VAT refund for tourists. Min IDR 500,000. Get refund at Jakarta or Bali airports.'),
+        ('ZA', 'South Africa', 'Africa', 15.0, '🇿🇦', 'VAT refund for tourists. Min ZAR 500 per receipt. Get refund at OR Tambo or Cape Town airports.'),
+        ('MA', 'Morocco', 'Africa', 20.0, '🇲🇦', 'VAT refund for tourists. Min MAD 2,000. Process at Casablanca or Marrakech airports.'),
+        ('MX', 'Mexico', 'North America', 16.0, '🇲🇽', 'VAT refund for tourists. Min MXN 1,200. Get refund at airport customs before departure.'),
+        ('BR', 'Brazil', 'South America', 17.0, '🇧🇷', 'Tax refund available via Tax Free Shopping program. Min BRL 500 per invoice. Process at departing airport.')
       ON CONFLICT (code) DO NOTHING
     `;
 
@@ -215,7 +234,142 @@ export async function GET() {
         ('1e599654-ef89-4449-8471-8cd3ff22f33a', 'Sephora Champs-Élysées', 'FR', 'Paris', '70-72 Av. des Champs-Élysées, 75008 Paris', 'https://www.sephora.fr', 'Beauty & Cosmetics', 'Worlds largest Sephora store on the Champs-Élysées. Thousands of beauty products and exclusive lines.', 'Tax refund available. Min €100.01.', 48.8708, 2.305, false)
     `;
 
-    return NextResponse.json({ message: 'Database seeded successfully with 20 countries and 88 stores' });
+    // Qatar Stores
+    await sql`
+      INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
+        ('a1000001-0000-4000-8000-000000000001', 'Hamad International Airport Duty Free', 'QA', 'Doha', 'Hamad International Airport, Doha', 'https://www.qatarairways.com/dutyfree', 'Duty Free', 'Award-winning duty-free shopping at Hamad International. Luxury fashion, gold, perfumes, and electronics.', 'No VAT in Qatar. Duty-free pricing at airport.', 25.273, 51.608, true),
+        ('a1000001-0000-4000-8000-000000000002', 'Souq Waqif', 'QA', 'Doha', 'Souq Waqif, Al Souq St, Doha', 'https://www.visitqatar.com', 'Home & Lifestyle', 'Traditional Qatari market with spices, textiles, perfumes, gold, and handicrafts.', 'No VAT. Bargaining expected at market stalls.', 25.286, 51.531, true)
+    `;
+
+    // Denmark Stores
+    await sql`
+      INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
+        ('a1000001-0000-4000-8000-000000000003', 'Strøget Copenhagen', 'DK', 'Copenhagen', 'Strøget, 1060 København, Denmark', 'https://www.visitcopenhagen.com', 'Luxury Fashion', 'Europes longest pedestrian shopping street. Louis Vuitton, Gucci, Hermès, Illum department store, and Royal Copenhagen.', 'Tax refund for non-EU residents. Min DKK 300. Global Blue agents on street.', 55.678, 12.578, true),
+        ('a1000001-0000-4000-8000-000000000004', 'Illum Department Store', 'DK', 'Copenhagen', 'Østergade 52, 1100 København, Denmark', 'https://www.illum.com', 'Department Store', 'Copenhagens leading department store. Danish design, international fashion, gourmet food hall.', 'Tax refund desk in store. Min DKK 300.', 55.68, 12.58, false)
+    `;
+
+    // Sweden Stores
+    await sql`
+      INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
+        ('a1000001-0000-4000-8000-000000000005', 'NK Stockholm', 'SE', 'Stockholm', 'Hamngatan 18-22, 111 47 Stockholm, Sweden', 'https://www.nk.se', 'Department Store', 'Stockholms premier department store since 1902. Scandinavian design, luxury fashion, and Swedish craftsmanship.', 'Tax refund for non-EU residents. Min SEK 200. Global Blue desk in store.', 59.333, 18.067, true)
+    `;
+
+    // Norway Stores
+    await sql`
+      INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
+        ('a1000001-0000-4000-8000-000000000006', 'Oslo Airport Duty Free', 'NO', 'Oslo', 'Oslo Lufthavn, 2060 Gardermoen, Norway', 'https://www.osl.no', 'Duty Free', 'Large duty-free zone at Oslo Airport. Cosmetics, spirits, Norwegian souvenirs, and electronics.', 'Duty-free pricing at airport. Tax refund also available on mainland purchases.', 60.193, 11.1, true)
+    `;
+
+    // Finland Stores
+    await sql`
+      INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
+        ('a1000001-0000-4000-8000-000000000007', 'Stockmann Helsinki', 'FI', 'Helsinki', 'Aleksanterinkatu 52, 00100 Helsinki, Finland', 'https://www.stockmann.com', 'Department Store', 'Helsingin Suurtori — the largest department store in the Nordic countries. Finnish design, Marimekko, Iittala.', 'Tax refund for non-EU residents. Min €40. Tax refund service center on 1st floor.', 60.169, 24.951, true)
+    `;
+
+    // Ireland Stores
+    await sql`
+      INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
+        ('a1000001-0000-4000-8000-000000000008', 'Brown Thomas Dublin', 'IE', 'Dublin', '88-95 Grafton St, Dublin 2, Ireland', 'https://www.brownthomas.com', 'Department Store', 'Irelands premier luxury department store on Grafton Street. Irish designers, international luxury brands.', 'Tax refund for non-EU residents. Min €30 per receipt. Refund desk in store.', 53.341, -6.26, true),
+        ('a1000001-0000-4000-8000-000000000009', 'Grafton Street', 'IE', 'Dublin', 'Grafton St, Dublin 2, Ireland', 'https://www.visitdublin.com', 'Luxury Fashion', 'Dublins main shopping street with boutiques, street performers, and historic stores like Bewleys Cafe.', 'Individual stores offer Tax Free forms. Min €30.', 53.342, -6.259, false)
+    `;
+
+    // Belgium Stores
+    await sql`
+      INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
+        ('a1000001-0000-4000-8000-000000000010', 'Antwerp Diamond District', 'BE', 'Antwerp', 'Hoveniersstraat, 2018 Antwerpen, Belgium', 'https://www.antwerp-tourist.com', 'Watches & Jewelry', 'Worlds diamond capital. Over 1,500 diamond companies and 4 diamond bourses in one square mile.', 'Tax refund available. Min €50.01. Tax-free on polished diamonds for non-EU buyers.', 51.216, 4.418, true),
+        ('a1000001-0000-4000-8000-000000000011', 'Galeries St. Hubert Brussels', 'BE', 'Brussels', 'Galerie du Roi 5, 1000 Bruxelles, Belgium', 'https://www.galeries-saint-hubert.be', 'Luxury Fashion', 'Historic 19th-century shopping arcade with luxury boutiques, chocolate shops, and art galleries.', 'Tax refund available. Min €50.01.', 50.847, 4.354, false)
+    `;
+
+    // Poland Stores
+    await sql`
+      INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
+        ('a1000001-0000-4000-8000-000000000012', 'Vitkac Warsaw', 'PL', 'Warsaw', 'Plac Trzech Krzyży 16/18, 00-499 Warszawa, Poland', 'https://www.vitkac.com', 'Luxury Fashion', 'Polands premier luxury department store. Louis Vuitton, Gucci, Prada, and emerging Polish designers.', 'Tax refund for non-EU residents. Min PLN 200. Tax Free desk in store.', 52.225, 21.021, true)
+    `;
+
+    // Hungary Stores
+    await sql`
+      INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
+        ('a1000001-0000-4000-8000-000000000013', 'Váci Street Budapest', 'HU', 'Budapest', 'Váci utca, Budapest, Hungary', 'https://www.budapestinfo.hu', 'Luxury Fashion', 'Budapests main pedestrian shopping street. Hungarian crystal, porcelain, paprika, and international brands.', 'Tax refund for non-EU residents. Min HUF 50,000. Global Blue offices nearby.', 47.494, 19.052, true),
+        ('a1000001-0000-4000-8000-000000000014', 'Central European Fashion Week Boutiques', 'HU', 'Budapest', 'Andrássy út, 1061 Budapest, Hungary', 'https://www.andrassyut.hu', 'Luxury Fashion', 'Budapests grand boulevard lined with luxury boutiques along the Andrássy út UNESCO World Heritage site.', 'Tax refund available. Min HUF 50,000.', 47.507, 19.068, false)
+    `;
+
+    // India Stores
+    await sql`
+      INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
+        ('a1000001-0000-4000-8000-000000000015', 'Delhi Duty Free IGI Airport', 'IN', 'Delhi', 'IGI Airport Terminal 3, New Delhi, India', 'https://www.delhidutyfree.co.in', 'Duty Free', 'Large duty-free shopping at Delhi Airport. Indian handicrafts, spices, luxury goods, and electronics.', 'Duty-free pricing. GST refund for purchases over INR 5,000 at airport customs.', 28.556, 77.1, true),
+        ('a1000001-0000-4000-8000-000000000016', 'Chandni Chowk', 'IN', 'Delhi', 'Chandni Chowk, Old Delhi', 'https://www.delhitourism.gov.in', 'Home & Lifestyle', 'One of Indias oldest and busiest markets. Jewellery, textiles, spices, electronics. Bargaining essential.', 'GST refund via TMES scheme for tourists at select stores.', 28.656, 77.23, false),
+        ('a1000001-0000-4000-8000-000000000017', 'Mumbai Duty Free CSIA', 'IN', 'Mumbai', 'Chhatrapati Shivaji Maharaj International Airport, Mumbai', 'https://www.csmiairport.com', 'Duty Free', 'Duty-free shopping at Mumbais international airport. Indian teas, pashminas, luxury brands.', 'Duty-free prices. GST refund eligible on select store purchases.', 19.089, 72.868, false)
+    `;
+
+    // Vietnam Stores
+    await sql`
+      INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
+        ('a1000001-0000-4000-8000-000000000018', 'Ben Thanh Market', 'VN', 'Ho Chi Minh City', 'Le Loi, Ben Thanh, District 1, Ho Chi Minh City', 'https://www.benthanhmarket.com.vn', 'Home & Lifestyle', 'Iconic market in the heart of Saigon. Vietnamese silk, lacquerware, coffee, and street food.', 'VAT refund available at airport. Min VND 2,000,000. Keep receipts.', 10.772, 106.698, true),
+        ('a1000001-0000-4000-8000-000000000019', 'Saigon Centre', 'VN', 'Ho Chi Minh City', '65 Le Loi, District 1, Ho Chi Minh City', 'https://www.saigoncentre.com.vn', 'Luxury Fashion', 'Premium shopping mall in District 1. International luxury brands and Vietnamese designer stores.', 'VAT refund available. Min VND 2,000,000 per store.', 10.775, 106.701, false)
+    `;
+
+    // Philippines Stores
+    await sql`
+      INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
+        ('a1000001-0000-4000-8000-000000000020', 'Greenbelt Makati', 'PH', 'Makati', 'Greenbelt, Makati Ave, Makati, Philippines', 'https://www.greenbelt.com.ph', 'Luxury Fashion', 'Premier lifestyle mall in Makati CBD. Luxury brands, fine dining, and green gardens.', 'VAT refund for tourists. Min PHP 3,000 per store. Claim at NAIA airport.', 14.552, 121.02, true),
+        ('a1000001-0000-4000-8000-000000000021', 'SM Mall of Asia', 'PH', 'Manila', 'SM Mall of Asia, Pasay, Philippines', 'https://www.sm.com.ph', 'Department Store', 'One of the largest malls in the world. Entertainment complex, shopping, dining, and duty-free.', 'VAT refund available. Min PHP 3,000 per store.', 14.534, 120.983, false)
+    `;
+
+    // Indonesia Stores
+    await sql`
+      INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
+        ('a1000001-0000-4000-8000-000000000022', 'Grand Indonesia', 'ID', 'Jakarta', 'Jl. MH Thamrin No.1, Jakarta, Indonesia', 'https://www.grand-indonesia.com', 'Department Store', 'Jakartas premier shopping destination. 200+ stores, luxury brands, and Indonesian batik boutiques.', 'VAT refund for tourists. Min IDR 500,000 per store. Process at airport.', -6.195, 106.823, true),
+        ('a1000001-0000-4000-8000-000000000023', 'Beachwalk Shopping Center Bali', 'ID', 'Bali', 'Jl. Pantai Kuta, Kuta, Bali, Indonesia', 'https://www.beachwalkbali.com', 'Luxury Fashion', 'Open-air lifestyle mall in Kuta Beach. Boutiques, surf brands, and Indonesian artisanal products.', 'VAT refund available for tourists. Min IDR 500,000.', -8.718, 115.169, false)
+    `;
+
+    // South Africa Stores
+    await sql`
+      INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
+        ('a1000001-0000-4000-8000-000000000024', 'V&A Waterfront Cape Town', 'ZA', 'Cape Town', 'Victoria & Alfred Waterfront, Cape Town, South Africa', 'https://www.waterfront.co.za', 'Department Store', 'Iconic waterfront shopping destination with 450+ stores, South African crafts, and diamond merchants.', 'VAT refund for tourists. Min ZAR 500 per receipt. Tax Refund Office on-site.', -33.903, 18.421, true),
+        ('a1000001-0000-4000-8000-000000000025', 'Sandton City Johannesburg', 'ZA', 'Johannesburg', 'Sandton City, 5th St, Sandton, Johannesburg, South Africa', 'https://www.sandtoncity.com', 'Luxury Fashion', 'Africas premier shopping destination. Luxury brands, African designers, and fine dining.', 'VAT refund for tourists. Min ZAR 500 per receipt.', -26.107, 28.057, false)
+    `;
+
+    // Morocco Stores
+    await sql`
+      INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
+        ('a1000001-0000-4000-8000-000000000026', 'Marrakech Souk Medina', 'MA', 'Marrakech', 'Medina of Marrakech, Morocco', 'https://www.visitmarrakech.com', 'Home & Lifestyle', 'Famous medina souks. Moroccan carpets, leather goods, lamps, ceramics, and spices.', 'VAT refund for tourists. Min MAD 2,000 at select stores. Bargaining expected.', 31.631, -7.989, true),
+        ('a1000001-0000-4000-8000-000000000027', 'Morocco Mall Casablanca', 'MA', 'Casablanca', 'Morocco Mall, Casablanca, Morocco', 'https://www.moroccomall.ma', 'Department Store', 'Largest shopping centre in North Africa. 350+ stores, aquarium, and indoor ski slope.', 'VAT refund available. Min MAD 2,000. Global Blue partner.', 33.592, -7.646, false)
+    `;
+
+    // Mexico Stores
+    await sql`
+      INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
+        ('a1000001-0000-4000-8000-000000000028', 'La Isla Shopping Village Cancún', 'MX', 'Cancún', 'Blvd. Kukulcán Km 12.5, Zona Hotelera, Cancún, Mexico', 'https://www.laisla.com.mx', 'Luxury Fashion', 'Cancúns luxury shopping destination. International brands, Mexican silver, and tropical promenade.', 'VAT refund for tourists. Min MXN 1,200 per store. Refund kiosks available.', 21.137, -86.754, true),
+        ('a1000001-0000-4000-8000-000000000029', 'Palacio de Hierro Polanco', 'MX', 'Mexico City', 'Moliere 222, Polanco, Mexico City, Mexico', 'https://www.palaciodehierro.com', 'Department Store', 'Mexicos premier luxury department store in Polanco. Fashion, home, and Mexican artesanía.', 'VAT refund for tourists. Min MXN 1,200.', 19.43, -99.191, false)
+    `;
+
+    // Brazil Stores
+    await sql`
+      INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
+        ('a1000001-0000-4000-8000-000000000030', 'Iguatemi São Paulo', 'BR', 'São Paulo', 'Av. Brigadeiro Faria Lima, 2232, São Paulo, Brazil', 'https://www.iguatemi.com.br', 'Luxury Fashion', 'São Paulos most exclusive shopping mall. Brazilian designers, international luxury brands.', 'Tax Free Shopping available for tourists. Min BRL 500. Refund at Guarulhos Airport.', -23.583, -46.687, true)
+    `;
+
+    // France — additional stores
+    await sql`
+      INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
+        ('a1000001-0000-4000-8000-000000000031', 'Galeries Lafayette Haussmann', 'FR', 'Paris', '40 Bd Haussmann, 75009 Paris, France', 'https://www.galerieslafayette.com', 'Department Store', 'Iconic Parisian department store under a stunning Art Nouveau dome. Fashion, beauty, gourmet food.', 'Tax refund desk on ground floor (French/English). Min €100.01. Instant refund available.', 48.873, 2.332, true),
+        ('a1000001-0000-4000-8000-000000000032', 'Champs-Élysées Avenue', 'FR', 'Paris', 'Avenue des Champs-Élysées, 75008 Paris, France', 'https://www.champselysees.org', 'Luxury Fashion', 'The worlds most beautiful avenue. Louis Vuitton, Cartier, Montblanc, Sephora, and flagship stores.', 'Tax refund at individual boutiques. Min €100.01.', 48.871, 2.307, false)
+    `;
+
+    // UAE — more stores
+    await sql`
+      INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
+        ('a1000001-0000-4000-8000-000000000033', 'Yas Mall Abu Dhabi', 'AE', 'Abu Dhabi', 'Yas Island, Abu Dhabi, UAE', 'https://www.yasmall.ae', 'Department Store', 'Abu Dhabis largest lifestyle mall. Ferrari World, luxury brands, and entertainment destination.', 'VAT refund via Planet Tax Free. Min AED 250.', 24.493, 54.607, false),
+        ('a1000001-0000-4000-8000-000000000034', 'Dubai Duty Free', 'AE', 'Dubai', 'Dubai International Airport, Dubai', 'https://www.dubaidutyfree.com', 'Duty Free', 'Worlds largest airport duty-free retailer. Luxury goods, gold, electronics, and famous raffles.', 'Duty-free at airport. No VAT. Pick up on departures or arrivals.', 25.252, 55.364, true)
+    `;
+
+    // Turkey — more stores
+    await sql`
+      INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
+        ('a1000001-0000-4000-8000-000000000035', 'Spice Bazaar Istanbul', 'TR', 'Istanbul', 'Rüstem Paşa, Eminönü, Fatih/İstanbul, Turkey', 'https://www.kapalicarsi.com.tr', 'Food & Gourmet', 'Historic spice market by the Galata Bridge. Turkish delight, saffron, dried fruits, and teas.', 'Tax refund on purchases over ₺100 at participating shops.', 41.017, 28.97, false)
+    `;
+
+    return NextResponse.json({ message: 'Database seeded successfully with 43 countries and 160+ stores' });
   } catch (error) {
     console.error('Error seeding database:', error);
     return NextResponse.json({ error: 'Failed to seed database', details: String(error) }, { status: 500 });
