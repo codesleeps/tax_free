@@ -1,6 +1,6 @@
 import axios from "axios";
 import useSWR, { mutate } from "swr";
-import type { Country, Store, UserProfile, Stats } from "@/shared/models/types";
+import type { Country, Store, UserProfile, Stats, RefundRequest } from "@/shared/models/types";
 
 export const apiClient = axios.create({
   baseURL: "/api",
@@ -95,4 +95,18 @@ export async function markVisited(storeId: string) {
 // Stats
 export function useStats() {
   return useSWR<Stats, Error>('/stats', fetcher);
+}
+
+// Refunds
+export function useRefunds(status?: string) {
+  const url = status ? `/refunds?status=${status}` : '/refunds';
+  return useSWR<RefundRequest[], Error>(url, fetcher);
+}
+
+export async function createRefund(data: Partial<RefundRequest>) {
+  try {
+    return await apiClient.post<RefundRequest>('/refunds', data).then((res) => res.data);
+  } finally {
+    await mutate('/refunds');
+  }
 }

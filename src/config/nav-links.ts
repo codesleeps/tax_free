@@ -1,4 +1,4 @@
-import { Home, Globe, Heart, User, type LucideIcon } from "lucide-react";
+import { Home, Globe, Receipt, Heart, User, type LucideIcon } from "lucide-react";
 
 export type NavLink = {
   label: string;
@@ -9,6 +9,7 @@ export type NavLink = {
 export const NAV_LINKS: NavLink[] = [
   { label: "Home", href: "/", icon: Home },
   { label: "Explore", href: "/explore", icon: Globe },
+  { label: "Refunds", href: "/refunds", icon: Receipt },
   { label: "Favorites", href: "/favorites", icon: Heart },
   { label: "Profile", href: "/profile", icon: User },
 ];

@@ -75,6 +75,33 @@ export async function GET() {
       )
     `;
 
+    // Create refund_requests table
+    await sql`
+      CREATE TABLE IF NOT EXISTS refund_requests (
+        id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        user_email VARCHAR(255) NOT NULL,
+        store_id UUID REFERENCES stores(id),
+        store_name VARCHAR(200),
+        country_code VARCHAR(10),
+        purchase_amount NUMERIC NOT NULL,
+        currency VARCHAR(3) DEFAULT 'EUR',
+        estimated_refund NUMERIC,
+        passport_number VARCHAR(50),
+        passport_country VARCHAR(100),
+        full_name VARCHAR(200),
+        bank_account_name VARCHAR(200),
+        bank_iban VARCHAR(50),
+        bank_swift VARCHAR(20),
+        receipt_image_url VARCHAR(500),
+        status VARCHAR(20) DEFAULT 'draft',
+        refund_partner VARCHAR(50),
+        partner_refund_id VARCHAR(100),
+        notes TEXT,
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+        updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+      )
+    `;
+
     return NextResponse.json({ message: 'Database tables created successfully' });
   } catch (error) {
     console.error('Error setting up database:', error);

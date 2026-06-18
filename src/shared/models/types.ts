@@ -46,6 +46,30 @@ export interface Stats {
   user_visited: number;
 }
 
+export interface RefundRequest {
+  id: string;
+  user_email: string;
+  store_id: string | null;
+  store_name: string | null;
+  country_code: string | null;
+  purchase_amount: number;
+  currency: string;
+  estimated_refund: number | null;
+  passport_number: string | null;
+  passport_country: string | null;
+  full_name: string | null;
+  bank_account_name: string | null;
+  bank_iban: string | null;
+  bank_swift: string | null;
+  receipt_image_url: string | null;
+  status: 'draft' | 'submitted' | 'processing' | 'approved' | 'paid' | 'rejected';
+  refund_partner: string | null;
+  partner_refund_id: string | null;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
 export type StoreCategory =
   | 'Luxury Fashion'
   | 'Department Store'
