@@ -237,6 +237,10 @@ export default function RefundsPage() {
             <p className="text-xs text-muted-foreground text-center">
               Your refund will be processed via our partner network. Status updates will appear below.
             </p>
+            <p className="text-xs text-center text-amber-600 bg-amber-50/50 rounded-md p-2 border border-amber-200/50">
+              🔒 Your passport number and bank details are encrypted with AES-256-GCM before being stored.
+              We never share your data with third parties beyond what is required for refund processing.
+            </p>
           </CardContent>
         </Card>
       )}

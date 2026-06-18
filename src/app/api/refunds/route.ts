@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { sql } from '@/server-lib/neon';
 import { auth } from '@/lib/auth';
+import { encrypt } from '@/lib/encryption';
 import { z } from 'zod';
 
 const refundSchema = z.object({
@@ -73,6 +74,11 @@ export async function POST(request: NextRequest) {
 
     const data = parseResult.data;
 
+    // Encrypt sensitive fields before storing
+    const encryptedPassport = encrypt(data.passport_number || '');
+    const encryptedIban = encrypt(data.bank_iban || '');
+    const encryptedSwift = encrypt(data.bank_swift || '');
+
     const rows = await sql(
       `INSERT INTO refund_requests (
         user_email, store_id, store_name, country_code,
@@ -85,8 +91,8 @@ export async function POST(request: NextRequest) {
       [
         email, data.store_id, data.store_name, data.country_code,
         data.purchase_amount, data.currency, data.estimated_refund,
-        data.passport_number, data.passport_country, data.full_name,
-        data.bank_account_name, data.bank_iban, data.bank_swift,
+        encryptedPassport, data.passport_country, data.full_name,
+        data.bank_account_name, encryptedIban, encryptedSwift,
         data.receipt_image_url, data.notes,
       ]
     );
