@@ -167,9 +167,13 @@ export async function GET() {
     // Turkey Stores
     await sql`
       INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
-        ('cad97a18-7fe0-4eb8-a1ca-f1531e8d1a70', 'Grand Bazaar Istanbul', 'TR', 'Istanbul', 'Beyazıt, Kalpakçılar Cd. No:22, Fatih/İstanbul', 'https://www.kapalicarsi.com.tr', 'Home & Lifestyle', 'One of the largest and oldest covered markets in the world with 4,000+ shops. Carpets, jewelry, ceramics.', 'Tax refund on purchases over ₺100. Get forms from shops.', 41.0108, 28.9683, true),
-        ('1c0f6ee0-b23d-4e11-8ac5-1aa3530c9b57', 'Istinye Park Istanbul', 'TR', 'Istanbul', 'Istinye Bayırı Cd., Sarıyer/İstanbul', 'https://www.istinyepark.com', 'Luxury Fashion', 'Premium shopping mall featuring Turkish and international luxury brands in a stunning architectural setting.', 'Tax refund desk available. Min ₺100. Global Blue partner.', 41.1112, 29.0573, false),
-        ('4d5abbab-dfe8-4447-8950-f2c78f306239', 'Zorlu Center Istanbul', 'TR', 'Istanbul', 'Levazım, 34340 Beşiktaş/İstanbul', 'https://www.zorlucenter.com', 'Luxury Fashion', 'Ultra-modern luxury mall with Apple Store, Harvey Nichols, and premium Turkish brands.', 'Tax refund desk. Min ₺100. i-Tax Free partner.', 41.0743, 29.0166, false)
+        ('cad97a18-7fe0-4eb8-a1ca-f1531e8d1a70', 'USPA Polo Beyazit', 'TR', 'Istanbul', 'Beyazit Square, Çarşıkapı, Fatih/İstanbul', 'https://www.uspa.com.tr', 'Luxury Fashion', 'Popular Turkish sportswear and casual clothing store near Grand Bazaar. Known tax-free shopping location.', 'Tax-free via Global Blue. Min ₺100. Show passport, get form, stamp at airport customs.', 41.0105, 28.9675, true),
+        ('1c0f6ee0-b23d-4e11-8ac5-1aa3530c9b57', 'İstinye Park Istanbul', 'TR', 'Istanbul', 'İstinye Bayırı Cd., Sarıyer/İstanbul', 'https://www.istinyepark.com', 'Luxury Fashion', 'Premium shopping mall featuring Turkish and international luxury brands. Louis Vuitton, Prada, Gucci, and more.', 'Tax refund desk available. Min ₺100. Global Blue partner.', 41.1112, 29.0573, true),
+        ('4d5abbab-dfe8-4447-8950-f2c78f306239', 'Zorlu Center Istanbul', 'TR', 'Istanbul', 'Levazım, 34340 Beşiktaş/İstanbul', 'https://www.zorlucenter.com', 'Luxury Fashion', 'Ultra-modern luxury mall with Apple Store, Harvey Nichols, and premium Turkish brands.', 'Tax refund desk. Min ₺100. i-Tax Free partner.', 41.0743, 29.0166, true),
+        ('a1000035-0000-4000-8000-000000000036', 'Istanbul Airport Duty Free (UNIFREE)', 'TR', 'Istanbul', 'İstanbul Havalimanı, Tayakadın, Arnavutköy/İstanbul', 'https://www.unifree.com', 'Duty Free', 'Large duty-free zone at Istanbul Airport. Cosmetics, luxury goods, Turkish delight, textiles, and electronics.', 'Duty-free at airport. No VAT. Pick up on departures.', 41.261, 28.742, true),
+        ('a1000035-0000-4000-8000-000000000037', 'İstiklal Caddesi Shopping', 'TR', 'Istanbul', 'İstiklal Caddesi, Beyoğlu/İstanbul', 'https://www.istiklal.com', 'Luxury Fashion', 'Famous pedestrian shopping street from Taksim to Tünel. Zara, Mango, H&M, and local brands offer tax-free.', 'Tax-free at participating stores. Min ₺100 per store.', 41.034, 28.977, false),
+        ('a1000035-0000-4000-8000-000000000038', 'Nişantaşı Luxury District', 'TR', 'Istanbul', 'Abdi İpekçi Caddesi, Nişantaşı, Şişli/İstanbul', 'https://www.nisantasi.org', 'Luxury Fashion', 'Istanbuls luxury shopping district. Louis Vuitton, Chanel, Dior, Beymen, Vakko boutiques.', 'Tax-free forms at participating luxury boutiques. Min ₺100.', 41.052, 28.992, false),
+        ('a1000035-0000-4000-8000-000000000039', 'Beymen Nişantaşı', 'TR', 'Istanbul', 'Abdi İpekçi Cd. No:27, Nişantaşı, Şişli/İstanbul', 'https://www.beymen.com', 'Luxury Fashion', 'Turkeys premier luxury department store. High-end fashion, accessories, and home collection.', 'Tax-free forms always issued. Min ₺100.', 41.052, 28.993, false)
     `;
 
     // Malaysia Stores
@@ -366,7 +370,7 @@ export async function GET() {
     // Turkey — more stores
     await sql`
       INSERT INTO stores (id, name, country_code, city, address, website, category, description, tax_refund_details, latitude, longitude, featured) VALUES
-        ('a1000001-0000-4000-8000-000000000035', 'Spice Bazaar Istanbul', 'TR', 'Istanbul', 'Rüstem Paşa, Eminönü, Fatih/İstanbul, Turkey', 'https://www.kapalicarsi.com.tr', 'Food & Gourmet', 'Historic spice market by the Galata Bridge. Turkish delight, saffron, dried fruits, and teas.', 'Tax refund on purchases over ₺100 at participating shops.', 41.017, 28.97, false)
+        ('a1000001-0000-4000-8000-000000000035', 'Vakko Nişantaşı', 'TR', 'Istanbul', 'Abdi İpekçi Cd., Nişantaşı, Şişli/İstanbul', 'https://www.vakko.com', 'Luxury Fashion', 'Turkish luxury fashion house. Known for quality textiles, leather goods, and contemporary design.', 'Tax-free forms available. Min ₺100.', 41.051, 28.993, false)
     `;
 
     return NextResponse.json({ message: 'Database seeded successfully with 43 countries and 160+ stores' });
