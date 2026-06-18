@@ -3,6 +3,7 @@
 import { Search, ShoppingBag } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useCountries, useStores, useFavorites } from "@/client-lib/api-client";
+import { SearchableCountrySelect } from "@/components/SearchableCountrySelect";
 import { StoreCard } from "@/components/StoreCard";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -60,7 +61,7 @@ export default function ExplorePage() {
   };
 
   const handleCountryChange = (value: string) => {
-    setSelectedCountry(value === "all" ? "" : value);
+    setSelectedCountry(value);
     setSelectedCity("");
   };
 
@@ -101,20 +102,13 @@ export default function ExplorePage() {
         </div>
 
         {/* Dropdowns */}
-        <div className="flex flex-wrap gap-3">
-          <Select value={selectedCountry || "all"} onValueChange={handleCountryChange}>
-            <SelectTrigger className="w-[180px] border-amber-500/20 bg-card">
-              <SelectValue placeholder="All Countries" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">All Countries</SelectItem>
-              {countries?.map((c) => (
-                <SelectItem key={c.code} value={c.code}>
-                  {c.flag_emoji} {c.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+        <div className="flex flex-wrap gap-3 items-center">
+          <SearchableCountrySelect
+            countries={countries}
+            value={selectedCountry}
+            onChange={handleCountryChange}
+            placeholder="All Countries"
+          />
 
           {cities.length > 0 && (
             <Select value={selectedCity || "all"} onValueChange={handleCityChange}>

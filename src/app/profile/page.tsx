@@ -42,7 +42,7 @@ const CURRENCIES = [
 export default function ProfilePage() {
   const { data: session } = useSession();
 
-  const { data: profile, isLoading: profileLoading } = useProfile();
+  const { data: profile, isLoading: profileLoading, error: profileError } = useProfile();
   const { data: countries } = useCountries();
   const { data: stats } = useStats();
 
@@ -91,6 +91,27 @@ export default function ProfilePage() {
         <Skeleton className="h-20 w-20 rounded-full mx-auto" />
         <Skeleton className="h-8 w-48 mx-auto" />
         <Skeleton className="h-64 w-full" />
+      </div>
+    );
+  }
+
+  // Not signed in
+  if (!session?.user && profileError) {
+    return (
+      <div className="max-w-2xl mx-auto space-y-8 pb-12 pt-12 text-center">
+        <div className="text-6xl mb-4">🔒</div>
+        <h1 className="text-3xl font-bold" style={{ fontFamily: "'Georgia', serif" }}>
+          Sign In Required
+        </h1>
+        <p className="text-muted-foreground max-w-md mx-auto">
+          Sign in to save your favorite tax-free stores, track visited shops, and manage your profile.
+        </p>
+        <a
+          href="/login"
+          className="inline-block px-6 py-3 bg-amber-500 text-black rounded-lg hover:bg-amber-600 font-medium transition-colors"
+        >
+          Sign In
+        </a>
       </div>
     );
   }
