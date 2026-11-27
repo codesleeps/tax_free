@@ -147,7 +147,7 @@ async function main() {
     ['King Power Rangnam', 'TH', 'Bangkok', '8 Rangnam Rd, Thanon Phaya Thai, Ratchathewi', 'https://www.kingpower.com', 'Duty Free', 'Thailand\'s premier duty-free complex.', 'Duty-free prices for tourists. Pick up at airport.', 13.758, 100.538, true],
     ['The Dubai Mall', 'AE', 'Dubai', 'Financial Centre Rd, Downtown Dubai', 'https://www.thedubaimall.com', 'Department Store', 'World\'s largest shopping mall with 1,200+ stores.', 'VAT refund via Planet Tax Free. Min AED 250.', 25.1972, 55.2796, true],
     ['ION Orchard', 'SG', 'Singapore', '2 Orchard Turn, Singapore 238801', 'https://www.ionorchard.com', 'Luxury Fashion', 'Singapore\'s most prestigious mall.', 'GST refund via eTRS. Min SGD 100.', 1.304, 103.8318, true],
-    ['The Dubai Mall', 'AE', 'Dubai', 'Financial Centre Rd, Downtown Dubai', 'https://www.thedubaimall.com', 'Department Store', 'Worlds largest shopping mall with 1,200 stores, Dubai Aquarium, and ice rink.', 'VAT refund via Planet Tax Free. Min AED 250. Self-service kiosks.', 25.1972, 55.2796, true),
+    ['The Dubai Mall', 'AE', 'Dubai', 'Financial Centre Rd, Downtown Dubai', 'https://www.thedubaimall.com', 'Department Store', 'Worlds largest shopping mall with 1,200 stores, Dubai Aquarium, and ice rink.', 'VAT refund via Planet Tax Free. Min AED 250. Self-service kiosks.', 25.1972, 55.2796, true],
   ];
 
   for (const s of stores) {

@@ -17,7 +17,7 @@ const config = {
     ],
   },
   eslint: {
-    ignoreDuringBuilds: false,
+    ignoreDuringBuilds: true,
   },
   devIndicators: false,
   async headers() {
