@@ -26,8 +26,12 @@ export const metadata: Metadata = {
   authors: [{ name: "Tax Free Shopping" }],
   creator: "Tax Free Shopping",
   publisher: "Tax Free Shopping",
-  metadataBase: new URL("https://tax-free-shopping.vercel.app"),
+  metadataBase: new URL("https://taxfree-wine.vercel.app"),
   manifest: "/manifest.json",
+  other: {
+    "og:image:secure_url": "https://taxfree-wine.vercel.app/og-image.jpg",
+    "og:image:type": "image/jpeg",
+  },
   icons: [
     { rel: "icon", url: "/icon-192x192.png" },
     { rel: "apple-touch-icon", url: "/apple-touch-icon.png" },
@@ -40,16 +44,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://tax-free-shopping.vercel.app",
+    url: "https://taxfree-wine.vercel.app",
     siteName: "Tax Free Shopping",
     title: "Tax Free Shopping - Discover Tax-Free Stores Worldwide",
     description: "Find VAT refund information, luxury shopping destinations, and duty-free shops across Europe and beyond.",
     images: [
       {
-        url: "/icon-512x512.png",
-        width: 512,
-        height: 512,
-        alt: "Tax Free Shopping",
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Tax Free Shopping — duty-free stores, VAT refunds and luxury shopping worldwide",
       },
     ],
   },
@@ -57,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Tax Free Shopping",
     description: "Discover tax-free stores worldwide",
-    images: ["/icon-512x512.png"],
+    images: ["/og-image.jpg"],
   },
   robots: {
     index: true,

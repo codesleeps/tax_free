@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { sql } from "@/server-lib/neon";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://tax-free-shopping.vercel.app";
+  const baseUrl = "https://taxfree-wine.vercel.app";
 
   // Static pages
   const staticPages: MetadataRoute.Sitemap = [

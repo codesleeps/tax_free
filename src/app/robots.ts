@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/api/", "/login"],
     },
-    sitemap: "https://tax-free-shopping.vercel.app/sitemap.xml",
+    sitemap: "https://taxfree-wine.vercel.app/sitemap.xml",
   };
 }
